@@ -1,0 +1,41 @@
+{
+  "name": "fluke-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "vitest run",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node scripts/check-setup.js",
+    "test:unit": "vitest run --project unit",
+    "test:db": "vitest run --project integration",
+    "eval": "node evals/run.js"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mammoth": "^1.13.1",
+    "mongoose": "^9.13.4",
+    "multer": "^2.5.0",
+    "unpdf": "^3.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  }
+}

@@ -27,8 +27,8 @@ export function copiesSource(text, sources, n = 10) {
 }
 
 /** The checker sees the question without the marked answer and solves it on its own. */
-export async function independentlyAgrees(verifier, q, reference = []) {
-  const solved = await generateJson(verifier, {
+export async function solveQuestion(verifier, q, reference = []) {
+  return generateJson(verifier, {
     system: [
       'You solve multiple choice questions carefully. Set flawed=true if zero or several options are correct.',
       reference.length
@@ -43,6 +43,10 @@ export async function independentlyAgrees(verifier, q, reference = []) {
       reference.length ? asData('reference_notes', reference.join('\n---\n')) : '',
     ].filter(Boolean).join('\n\n'),
   });
+}
+
+export async function independentlyAgrees(verifier, q, reference = []) {
+  const solved = await solveQuestion(verifier, q, reference);
   return !solved.flawed && solved.answerIndex === q.answerIndex;
 }
 
