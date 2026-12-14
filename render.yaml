@@ -1,0 +1,39 @@
+# Render Blueprint. UNTESTED: I could not deploy from here, so check each field against Render's current docs.
+services:
+  - type: web
+    name: fluke-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: MONGO_URI, sync: false }          # Atlas connection string
+      - { key: CORS_ORIGIN, sync: false }        # your frontend URL, no trailing slash
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: ADMIN_JWT_SECRET, generateValue: true }
+      - { key: ADMIN_PATH, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: LLM_PROVIDER, value: openai-compatible }
+      - { key: LLM_BASE_URL, sync: false }
+      - { key: LLM_API_KEY, sync: false }
+      - { key: LLM_MODEL, sync: false }
+      - { key: EMBEDDINGS_PROVIDER, value: hf-api }
+      - { key: STT_PROVIDER, value: hf-api }
+      - { key: HF_TOKEN, sync: false }
+      - { key: YOUTUBE_API_KEY, sync: false }
+
+  - type: web
+    name: fluke-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - { type: rewrite, source: /*, destination: /index.html }
+    envVars:
+      - { key: VITE_API_URL, sync: false }       # https://<fluke-api>.onrender.com/api
+      - { key: VITE_ADMIN_PATH, sync: false }    # same value as ADMIN_PATH
