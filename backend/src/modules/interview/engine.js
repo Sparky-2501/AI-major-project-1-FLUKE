@@ -34,7 +34,6 @@ export async function nextMainQuestion(llm, interview, reference = '') {
     system: SYSTEM,
     schema: questionSchema,
     temperature: 0.7,
-    extraCheck: (d) => (/\?/.test(d.question) ? null : 'question must be a single question ending with a question mark'),
     prompt: [
       `Target role: ${asData('role', interview.targetRole)}`,
       asData('resume', interview.resumeContext || 'No resume uploaded.'),
@@ -42,7 +41,7 @@ export async function nextMainQuestion(llm, interview, reference = '') {
       interview.turns.length ? asData('conversation', history(interview.turns)) : '',
       `Already asked, do not repeat:\n${asData('asked', asked)}`,
       `Ask ${ROUND_GUIDE[round]}. Where natural, build on what the candidate just said.`,
-      'Write exactly ONE question: one or two sentences, under 40 words, ending with a question mark. Do not list sub-questions and do not mention the skill label inside the question.',
+      'Write exactly ONE question or prompt: one or two sentences, under 40 words. Do not list sub-questions and do not mention the skill label inside the question.',
       '"skill" is a short label for what this tests, e.g. "React", "Communication", "Problem solving".',
     ].filter(Boolean).join('\n\n'),
   });
