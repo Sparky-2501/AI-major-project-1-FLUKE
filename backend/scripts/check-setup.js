@@ -1,5 +1,5 @@
 /** Run `npm run check` to see which parts of your local setup work. */
-import 'dotenv/config';
+import '../src/dns.js';
 import mongoose from 'mongoose';
 import { loadConfig } from '../src/config.js';
 import { createLlm } from '../src/llm/index.js';

@@ -21,8 +21,8 @@ services:
       - { key: LLM_BASE_URL, sync: false }
       - { key: LLM_API_KEY, sync: false }
       - { key: LLM_MODEL, sync: false }
-      - { key: EMBEDDINGS_PROVIDER, value: hf-api }
-      - { key: STT_PROVIDER, value: hf-api }
+      - { key: EMBEDDINGS_PROVIDER, value: none }
+      - { key: STT_PROVIDER, value: none }
       - { key: HF_TOKEN, sync: false }
       - { key: YOUTUBE_API_KEY, sync: false }
 

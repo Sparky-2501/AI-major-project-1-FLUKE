@@ -39,6 +39,12 @@ export async function api(path, { method = 'GET', body, token: override } = {}) 
   }
   if (res.status === 204) return null;
   const data = await res.json().catch(() => null);
+  if (res.ok && data === null) {
+    // A 200 that is not JSON means a web host answered instead of our API, usually because
+    // VITE_API_URL was missing when the site was built.
+    fatal('offline');
+    throw new ApiError(0, 'The server did not return data. The site may be pointing at the wrong API address.');
+  }
   if (!res.ok) {
     if (res.status === 401 && override === undefined && !path.startsWith('/auth/')) window.dispatchEvent(new Event('fluke:logout'));
     if (FATAL_CODES[data?.code]) fatal(FATAL_CODES[data.code]);
