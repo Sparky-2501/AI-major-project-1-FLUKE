@@ -4,7 +4,7 @@ A full-stack app that interviews you from your own resume, keeps digging when an
 roadmap, runs timed aptitude and CS tests, and recommends learning content. Built with React, Node, MongoDB and a
 swappable LLM (Ollama locally, a hosted model when deployed) plus Hugging Face models.
 
-## The story (STAR)
+## Project:
 
 **Situation.** Placement preparation was spread across many sites: one for aptitude, another for CS, another for
 mock interviews. Most mock interview tools ask a fixed list of questions, so they never test what happens after a
@@ -33,16 +33,6 @@ model output must never break the app; no invented content links; no video store
 
 ## Stack
 React 19, Vite, Motion · Node, Express 5 · MongoDB with Mongoose · JWT · Ollama · Hugging Face (embeddings, speech-to-text)
-
-## Run it
-```bash
-# terminal 1
-cd backend && npm install && cp .env.example .env   # fill JWT_SECRET, then: ollama pull qwen2.5:3b
-npm run check && npm test && npm run dev
-# terminal 2
-cd frontend && npm install && npm run dev            # http://localhost:5173
-```
-Details: [backend/README.md](backend/README.md), [frontend/README.md](frontend/README.md).
 
 ## Design documents
 - [High-level design](docs/HLD.md)
